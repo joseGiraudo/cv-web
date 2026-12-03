@@ -7,7 +7,7 @@
     <meta name="description" content="Curriculum Vitae de José Giraudo, Desarrollador Fullstack enfocado en Backend: APIs robustas con Java, Spring Boot y .NET, bases de datos, Docker y buenas prácticas.">
     <meta name="author" content="José Giraudo">
     <meta name="keywords" content="José Giraudo, Desarrollador Fullstack, Backend, Java, Spring Boot, .NET, Angular, Docker, CV, Curriculum">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0E1116">
     <link rel="canonical" href="https://josegiraudo.github.io/cv-web/">
 
     <!-- Favicon -->
@@ -60,119 +60,118 @@
     }
     </script>
 
-    <!-- Google Fonts: Inter para un look moderno y limpio -->
+    <!-- Google Fonts: Space Grotesk (display) + IBM Plex Sans (cuerpo) + IBM Plex Mono (datos/etiquetas) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Archivo CSS principal -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Layout principal dividido en barra lateral (opcional en desktop) o flujo continuo -->
-    <div class="app-container">
-        
-        <!-- Header / Hero Section -->
-        <header class="hero-section glass-panel fade-in">
-            <div class="profile-container">
-                <div class="profile-image-placeholder" role="img" aria-label="Foto de perfil de José Giraudo">
-                    <!-- El usuario puede agregar su foto aquí. Ponemos un avatar genérico por ahora -->
-                    <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
-                </div>
-                <div class="hero-content">
-                    <h1 class="gradient-text" id="profile-name"></h1>
-                    <h2 class="subtitle"><span id="profile-role"></span> <span class="highlight" id="profile-focus"></span></h2>
-                    <p class="bio" id="profile-bio"></p>
-                    
-                    <div class="contact-links" id="profile-links">
-                        <!-- Enlaces inyectados desde JS -->
-                    </div>
-                </div>
+    <!-- Grilla blueprint de fondo -->
+    <div class="blueprint-grid" aria-hidden="true"></div>
+
+    <!-- Barra de navegación superior (sticky) -->
+    <nav class="topbar" id="top">
+        <div class="topbar-inner">
+            <a href="#top" class="topbar-brand">JG<span class="brand-dot">.</span></a>
+            <div class="topbar-nav">
+                <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+                <a href="#skills" data-i18n="nav.skills">Stack</a>
+                <a href="#education" data-i18n="nav.education">Formación</a>
+                <a href="#courses" data-i18n="nav.courses">Cursos</a>
+                <a href="#languages" data-i18n="nav.languages">Idiomas</a>
             </div>
+            <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        </div>
+    </nav>
+
+    <div class="shell">
+
+        <!-- Hero: libre sobre el fondo -->
+        <header class="hero fade-in">
+            <p class="hero-meta">
+                <span id="profile-role"></span> <span class="hero-focus" id="profile-focus"></span>
+            </p>
+            <h1 class="hero-name" id="profile-name"></h1>
+            <p class="hero-bio" id="profile-bio"></p>
+
+            <nav class="hero-contact" id="profile-links" aria-label="Contacto">
+                <!-- Enlaces inyectados desde JS -->
+            </nav>
+
+            <!-- Datos de contacto en texto (solo visibles al imprimir / exportar PDF) -->
+            <div class="print-contact" id="print-contact"></div>
         </header>
 
-        <main class="main-content">
-            <!-- Tech Stack Section -->
-            <section id="skills" class="section glass-panel slide-up">
-                <div class="section-header">
-                    <div class="icon-wrapper"><i class="fa-solid fa-code"></i></div>
-                    <h2>Stack Tecnológico</h2>
+        <main class="content">
+            <!-- Proyectos (sección destacada) -->
+            <section class="section slide-up" id="projects">
+                <div class="section-rail">
+                    <p class="section-eyebrow" data-i18n="projects.title">Proyectos</p>
                 </div>
-                
-                <div class="skills-grid">
-                    <!-- Backend Skills -->
-                    <div class="skill-category">
-                        <h3><i class="fa-solid fa-server"></i> Backend & Base de Datos</h3>
-                        <div class="tech-tags" id="skills-backend">
-                            <!-- Skills inyectadas desde JS -->
+                <div class="section-body">
+                    <div class="projects" id="projects-list">
+                        <!-- Proyectos inyectados desde JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stack -->
+            <section class="section slide-up" id="skills">
+                <div class="section-rail">
+                    <p class="section-eyebrow" data-i18n="skills.title">Stack Tecnológico</p>
+                </div>
+                <div class="section-body">
+                    <div class="stack">
+                        <div class="stack-group">
+                            <p class="stack-label" data-i18n="skills.backend">Backend & Base de Datos</p>
+                            <div class="tech-tags" id="skills-backend"></div>
+                        </div>
+                        <div class="stack-group">
+                            <p class="stack-label" data-i18n="skills.frontend">Frontend (Fullstack)</p>
+                            <div class="tech-tags" id="skills-frontend"></div>
                         </div>
                     </div>
-                    
-                    <!-- Frontend Skills -->
-                    <div class="skill-category">
-                        <h3><i class="fa-solid fa-laptop-code"></i> Frontend (Fullstack)</h3>
-                        <div class="tech-tags" id="skills-frontend">
-                            <!-- Skills inyectadas desde JS -->
-                        </div>
-                    </div>
                 </div>
             </section>
 
-            <!-- Academic Background Section -->
-            <section id="education" class="section glass-panel slide-up delay-1">
-                <div class="section-header">
-                    <div class="icon-wrapper"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <h2>Formación Académica</h2>
+            <!-- Formación -->
+            <section class="section slide-up" id="education">
+                <div class="section-rail">
+                    <p class="section-eyebrow" data-i18n="education.title">Formación Académica</p>
                 </div>
-                
-                <div class="timeline" id="education-list">
-                    <!-- Educación inyectada desde JS -->
+                <div class="section-body">
+                    <div class="timeline" id="education-list"></div>
                 </div>
             </section>
 
-            <!-- Projects Section -->
-            <section id="projects" class="section glass-panel slide-up delay-2">
-                <div class="section-header">
-                    <div class="icon-wrapper"><i class="fa-solid fa-folder-open"></i></div>
-                    <h2>Proyectos</h2>
+            <!-- Cursos -->
+            <section class="section slide-up" id="courses">
+                <div class="section-rail">
+                    <p class="section-eyebrow" data-i18n="courses.title">Cursos y Certificaciones</p>
                 </div>
-                
-                <div class="projects-grid" id="projects-list">
-                    <!-- Proyectos inyectados desde JS -->
+                <div class="section-body">
+                    <ul class="courses" id="courses-list"></ul>
                 </div>
             </section>
 
-            <div class="two-column-grid">
-                <!-- Courses & Certifications -->
-                <section id="courses" class="section glass-panel slide-up delay-2">
-                    <div class="section-header">
-                        <div class="icon-wrapper"><i class="fa-solid fa-certificate"></i></div>
-                        <h2>Cursos y Certificaciones</h2>
-                    </div>
-                    
-                    <ul class="list-cards" id="courses-list">
-                        <!-- Cursos inyectados desde JS -->
-                    </ul>
-                </section>
-
-                <!-- Languages -->
-                <section id="languages" class="section glass-panel slide-up delay-3">
-                    <div class="section-header">
-                        <div class="icon-wrapper"><i class="fa-solid fa-language"></i></div>
-                        <h2>Idiomas</h2>
-                    </div>
-                    
-                    <div class="language-bars" id="languages-list">
-                        <!-- Idiomas inyectados desde JS -->
-                    </div>
-                </section>
-            </div>
-            
+            <!-- Idiomas -->
+            <section class="section slide-up" id="languages">
+                <div class="section-rail">
+                    <p class="section-eyebrow" data-i18n="languages.title">Idiomas</p>
+                </div>
+                <div class="section-body">
+                    <div class="languages" id="languages-list"></div>
+                </div>
+            </section>
         </main>
-        
+
         <footer class="site-footer">
-            <p>© <span id="current-year"></span> <span id="footer-name"></span>. Construido con Vanilla HTML, CSS & JS.</p>
+            <span class="footer-brand">JG<span class="brand-dot">.</span></span>
+            <p>© <span id="current-year"></span> <span id="footer-name"></span> · <span data-i18n="footer.builtWith">Construido con HTML, CSS & JS.</span></p>
         </footer>
     </div>
 
