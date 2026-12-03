@@ -70,8 +70,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Grilla blueprint de fondo -->
+    <!-- Capas de ambiente -->
     <div class="blueprint-grid" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
     <!-- Barra de navegación superior (sticky) -->
     <nav class="topbar" id="top">
@@ -92,18 +94,39 @@
 
         <!-- Hero: libre sobre el fondo -->
         <header class="hero fade-in">
-            <p class="hero-meta">
-                <span id="profile-role"></span> <span class="hero-focus" id="profile-focus"></span>
-            </p>
-            <h1 class="hero-name" id="profile-name"></h1>
-            <p class="hero-bio" id="profile-bio"></p>
+            <div class="hero-text">
+                <p class="hero-meta">
+                    <span id="profile-role"></span> <span class="hero-focus" id="profile-focus"></span>
+                </p>
+                <h1 class="hero-name" id="profile-name"></h1>
+                <p class="hero-bio" id="profile-bio"></p>
 
-            <nav class="hero-contact" id="profile-links" aria-label="Contacto">
-                <!-- Enlaces inyectados desde JS -->
-            </nav>
+                <nav class="hero-contact" id="profile-links" aria-label="Contacto">
+                    <!-- Enlaces inyectados desde JS -->
+                </nav>
 
-            <!-- Datos de contacto en texto (solo visibles al imprimir / exportar PDF) -->
-            <div class="print-contact" id="print-contact"></div>
+                <!-- Datos de contacto en texto (solo visibles al imprimir / exportar PDF) -->
+                <div class="print-contact" id="print-contact"></div>
+            </div>
+
+            <!-- Objeto visual: terminal corriendo comandos (decorativo) -->
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar">
+                    <span class="terminal-dots"><i></i><i></i><i></i></span>
+                    <span class="terminal-title">jose@portfolio: ~</span>
+                </div>
+                <div class="terminal-body">
+                    <p class="term-line"><span class="term-ps">~ $</span> whoami</p>
+                    <p class="term-line term-out">josé giraudo</p>
+                    <p class="term-line"><span class="term-ps">~ $</span> cat role.txt</p>
+                    <p class="term-line term-out">fullstack · backend focus</p>
+                    <p class="term-line"><span class="term-ps">~ $</span> ls stack/</p>
+                    <p class="term-line term-out">java  spring-boot  .net  postgres  docker</p>
+                    <p class="term-line"><span class="term-ps">~ $</span> ./projects --list</p>
+                    <p class="term-line term-out"><span class="term-ok">▸</span> pidolista  gestorclub  remitos-app</p>
+                    <p class="term-line"><span class="term-ps">~ $</span> <span class="term-cursor"></span></p>
+                </div>
+            </div>
         </header>
 
         <main class="content">

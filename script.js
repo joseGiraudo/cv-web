@@ -234,4 +234,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 6. Halo de luz que sigue al cursor (suavizado con lerp)
+    const glow = document.getElementById('cursor-glow');
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (glow && finePointer && !reduceMotion) {
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight * 0.25;
+        let currentX = targetX;
+        let currentY = targetY;
+        let started = false;
+
+        window.addEventListener('pointermove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!started) {
+                started = true;
+                glow.classList.add('active');
+            }
+        }, { passive: true });
+
+        const render = () => {
+            currentX += (targetX - currentX) * 0.12;
+            currentY += (targetY - currentY) * 0.12;
+            glow.style.setProperty('--mx', `${currentX}px`);
+            glow.style.setProperty('--my', `${currentY}px`);
+            requestAnimationFrame(render);
+        };
+        requestAnimationFrame(render);
+    }
 });
